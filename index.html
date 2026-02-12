@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MESHACK MWANIKI | Professional Portfolio</title>
+
+<!-- Typed.js for typing animation -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<!-- AOS for scroll animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<style>
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth;}
+body{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:white;overflow-x:hidden;transition:0.5s;}
+
+/* NAVIGATION */
+nav{position:fixed;top:0;width:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);display:flex;justify-content:center;padding:15px;z-index:1000;}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;transition:0.3s;}
+nav a:hover{color:cyan;}
+
+/* SECTIONS */
+section{min-height:100vh;padding:100px 10%;display:flex;flex-direction:column;justify-content:center;position:relative;}
+h1{font-size:4rem;background:linear-gradient(90deg,cyan,magenta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation: glow 2s infinite alternate;}
+h2{margin-bottom:20px;color:cyan;}
+@keyframes glow{0%{text-shadow:0 0 5px cyan;}100%{text-shadow:0 0 20px magenta;}}
+
+/* GLASS CARD */
+.card{background:rgba(255,255,255,0.08);backdrop-filter:blur(15px);padding:30px;border-radius:20px;margin:20px 0;border:1px solid rgba(255,255,255,0.2);transition:0.3s;}
+.card:hover{transform:scale(1.05);box-shadow:0 0 25px cyan;}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+
+/* SKILLS */
+.skill-bar{position:relative;background:rgba(255,255,255,0.1);border-radius:20px;margin:15px 0;height:25px;overflow:hidden;}
+.skill-bar div{height:100%;width:0;background:linear-gradient(90deg,cyan,magenta);border-radius:20px;transition:2s;}
+.skill-bar span{position:absolute;right:10px;top:0;color:white;font-size:0.9rem;font-weight:bold;line-height:25px;}
+
+/* COUNTERS */
+.counters{display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:40px;}
+.counter{text-align:center;margin:20px;}
+.counter h3{font-size:2.5rem;background:linear-gradient(90deg,cyan,magenta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* CONTACT BUTTON */
+button{padding:12px 25px;border:none;border-radius:25px;background:cyan;font-weight:bold;cursor:pointer;transition:0.3s;}
+button:hover{background:magenta;color:white;}
+
+/* FLOATING WHATSAPP BUTTON */
+.whatsapp-btn{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:18px 25px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px rgba(0,0,0,0.5);z-index:1000;animation: pulse 2s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+
+/* PROJECT CARD HOVER OVERLAY */
+.project-card{position:relative;overflow:hidden;border-radius:20px;}
+.project-card img{width:100%;display:block;border-radius:20px;transition:0.5s;}
+.project-card:hover img{transform:scale(1.1);}
+.project-card .overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transition:0.5s;border-radius:20px;}
+.project-card:hover .overlay{opacity:1;}
+.project-card .overlay button{margin-top:10px;}
+
+/* CLOCK */
+.clock{margin-top:15px;letter-spacing:2px;font-weight:bold;text-align:center;font-size:1.2rem;}
+
+/* STRESS HIGHLIGHT FOR CLOCK */
+#live-time{color:magenta;font-weight:bold;font-size:1.5rem;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<a href="#home">Home</a>
+<a href="#profile">Profile</a>
+<a href="#expertise">Expertise</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" style="text-align:center;" data-aos="fade-down">
+<h1>MESHACK MWANIKI</h1>
+<p style="margin-top:20px;font-size:1.5rem;"> 
+<span id="typed"></span>
+</p>
+<div class="clock">Current Time: <span id="live-time"></span></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" data-aos="fade-right">
+<h2>Professional Profile</h2>
+<div class="card">
+<p>MESHACK MWANIKI is a multidisciplinary professional with expertise in education, statistics, data science, and data engineering. He transforms raw data into actionable insights, builds robust data systems, and delivers impactful learning experiences.</p>
+<p style="margin-top:15px;">He combines analytical thinking with teaching excellence, empowering organizations and individuals through data-driven decision-making and structured learning.</p>
+</div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" data-aos="fade-left">
+<h2>Areas of Expertise</h2>
+<div class="grid">
+
+<div class="card"><h3>📘 Professional Educator</h3>
+<p>Designing curricula, mentoring students, applying modern pedagogical approaches to enhance understanding.</p></div>
+
+<div class="card"><h3>📊 Statistician</h3>
+<p>Statistical modeling, probability analysis, regression, sampling, and hypothesis testing for research and decision-making.</p></div>
+
+<div class="card"><h3>🤖 Data Scientist</h3>
+<p>Data analytics, machine learning, predictive modeling, and visualization to extract actionable insights.</p></div>
+
+<div class="card"><h3>🛠 Data Engineer</h3>
+<p>Building and optimizing data pipelines, databases, and scalable data infrastructure for reliable processing.</p></div>
+
+</div>
+</section>
+
+<!-- COUNTERS (without experience) -->
+<section id="counters" data-aos="fade-up">
+<div class="counters">
+<div class="counter">
+<h3 class="count" data-target="12">0</h3>
+<p>Projects Completed</p>
+</div>
+<div class="counter">
+<h3 class="count" data-target="500">0</h3>
+<p>Students Mentored</p>
+</div>
+<div class="counter">
+<h3 class="count" data-target="25">0</h3>
+<p>Data Models Built</p>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" data-aos="fade-up">
+<h2>Featured Projects</h2>
+<!-- Message above projects -->
+<p style="text-align:center; font-size:1.2rem; margin-bottom:20px; color:magenta;">
+  Explore one of my projects here about <strong>STUDY HABITS PROJECT</strong>
+</p>
+
+<div class="grid">
+
+<div class="project-card card">
+<img src="https://via.placeholder.com/400x250.png?text=Study+Habits+Project" alt="Study Habits Project">
+<div class="overlay">
+<p style="text-align:center;">Detailed review and analysis of effective study habits. Demonstrates data collection, analysis, and visualization skills.</p>
+<a href="https://mesh77701.github.io/STUDY-HABITS-PROJECT-final-review./" target="_blank">
+<button style="background:magenta;color:white;">🌐 Live Project</button>
+</a>
+</div>
+</div>
+
+<!-- Additional project cards can be added here -->
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" data-aos="fade-up">
+<h2>Technical & Professional Skills</h2>
+<div class="card">
+<p>Python & Machine Learning <span>90%</span></p>
+<div class="skill-bar"><div data-width="90%"></div></div>
+
+<p>Data Analysis & Visualization <span>85%</span></p>
+<div class="skill-bar"><div data-width="85%"></div></div>
+
+<p>SQL & Database Management <span>80%</span></p>
+<div class="skill-bar"><div data-width="80%"></div></div>
+
+<p>Statistics & Probability <span>95%</span></p>
+<div class="skill-bar"><div data-width="95%"></div></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" data-aos="fade-up">
+<h2>Contact Information</h2>
+<div class="card">
+<div class="contact-item"><strong>📞 Telephone:</strong> 0740 367 627</div>
+<div class="contact-item"><strong>📧 Email:</strong> mwanikingumbau@gmail.com</div>
+<div class="contact-item"><strong>📍 Address:</strong> P.O BOX 136-90100, Machakos, Kenya</div>
+<br>
+<a href="https://wa.me/254740367627?text=Hello%20Meshack%20Mwaniki,%20I%20would%20like%20to%20connect%20with%20you%20regarding%20your%20professional%20services." target="_blank">
+<button style="background:#25D366;color:white;">💬 Chat on WhatsApp</button>
+</a>
+</div>
+</section>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/254740367627?text=Hello%20Meshack%20Mwaniki,%20I%20am%20interested%20in%20your%20services." target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+
+<!-- FOOTER -->
+<footer>
+© 2026 | MESHACK MWANIKI | Professional Portfolio
+</footer>
+
+<script>
+// Typed.js animation
+var typed = new Typed('#typed', {
+  strings: ["Professional Educator","Statistician","Data Scientist","Data Engineer"],
+  typeSpeed: 80,
+  backSpeed: 50,
+  loop: true
+});
+
+// Live clock
+function updateClock(){
+  const now=new Date();
+  document.getElementById("live-time").innerText = now.toLocaleString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Animate skill bars
+window.addEventListener('scroll', ()=>{
+  document.querySelectorAll('.skill-bar div').forEach(bar=>{
+    bar.style.width = bar.getAttribute('data-width');
+  });
+});
+
+// Counters
+const counters = document.querySelectorAll('.count');
+counters.forEach(counter=>{
+  const updateCount = ()=>{
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 200;
+    if(count < target){
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 15);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+
+// AOS initialization
+AOS.init({
+  duration: 1200,
+  once: true
+});
+</script>
+
+</body>
+</html>
